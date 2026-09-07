@@ -55,11 +55,34 @@ public class Main {
 
     static List<String> getStudentsByCampus(String campusName) {
         Node root = campus.get(campusName);
+        List<String> students = new ArrayList<>();
+        
+        // Coleta os alunos da árvore (ajustado para a nova estrutura do grupo)
+        collectStudents(root, students);
+        return students;
+    }
 
-        if (root == null) {
-            return new ArrayList<>();
+    private static void collectStudents(Node currentName, List<String> list) {
+        if (currentName == null) {
+            return;
         }
+        collectStudents(currentName.left, list);
+        list.add(currentName.StundNam);
+        collectStudents(currentName.right, list);
+    }
 
-        return NodeTree.listAsCollection(root);
+    // GALEGO MEXEU AQUI:
+    static boolean deleteStudent(String name) {
+        for (String nomeCampus : campus.keySet()) {
+            Node root = campus.get(nomeCampus);
+            boolean found = NodeTree.search(root, name);
+
+            if (found) {
+                Node novaRaiz = NodeTree.delete(root, name);
+                campus.put(nomeCampus, novaRaiz);
+                return true;
+            }
+        }
+        return false;
     }
 }
